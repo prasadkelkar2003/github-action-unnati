@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prasad | Cloud & DevOps Portfolio</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      max-width: 600px;
+      width: 100%;
+      padding: 2.5rem;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    h1 { font-size: 1.85rem; margin-bottom: 0.5rem; }
+    p { color: var(--muted); line-height: 1.6; margin-bottom: 1.5rem; }
+    .stack { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .tag {
+      background: #0f172a;
+      border: 1px solid #334155;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+    }
+    .footer {
+      border-top: 1px solid #334155;
+      padding-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">Deployed via GitHub Actions</span>
+    <h1>Prasad Gajanan Kelkar</h1>
+    <p>Cloud Infrastructure, Kubernetes &amp; DevOps Engineer. This static site is automatically validated and deployed on every push to <code>main</code>.</p>
+    <div class="stack">
+      <span class="tag">Linux (RHEL / Ubuntu)</span>
+      <span class="tag">Docker &amp; Podman</span>
+      <span class="tag">Kubernetes &amp; K3s</span>
+      <span class="tag">AWS</span>
+      <span class="tag">GitHub Actions</span>
+    </div>
+    <div class="footer">
+      Build status: Automated CI/CD Pipeline Active
+    </div>
+  </main>
+</body>
+</html>
