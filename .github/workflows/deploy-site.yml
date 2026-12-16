@@ -1,0 +1,61 @@
+name: Validate and Deploy Static Site
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "index.html"
+      - ".github/workflows/deploy-site.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  validate-html:
+    name: Validate index.html
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check index.html exists and is not empty
+        run: |
+          if [ ! -s index.html ]; then
+            echo "❌ Error: index.html is missing or empty!"
+            exit 1
+          fi
+          echo "✅ index.html found ($(wc -c < index.html) bytes)."
+
+      - name: Run HTMLHint Linter
+        run: |
+          npx --yes htmlhint index.html
+
+  deploy-pages:
+    name: Deploy to GitHub Pages
+    needs: validate-html
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
