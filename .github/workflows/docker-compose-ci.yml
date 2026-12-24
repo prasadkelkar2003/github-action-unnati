@@ -1,0 +1,26 @@
+name: Docker_Compose_CI
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  compose-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build and start services
+        run: docker compose up -d --build
+
+      - name: Verify web service is running
+        run: |
+          sleep 3
+          docker compose ps
+          curl -f http://localhost:8080
+
+      - name: Stop and clean up containers
+        if: always()
+        run: docker compose down
