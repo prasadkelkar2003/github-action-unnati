@@ -1,0 +1,6 @@
+services:
+  web:
+    build: .
+    image: prad2003/qod:compose-test
+    ports:
+      - "8080:80"
