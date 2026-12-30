@@ -1,0 +1,40 @@
+name: Podman_CI
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  podman-test:
+    # Target your self-hosted runner instead of GitHub's cloud runner
+    runs-on: [self-hosted, Linux, X64]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Ensure Podman is installed
+        run: |
+          if ! command -v podman &> /dev/null; then
+            sudo apt-get update && sudo apt-get install -y podman
+          fi
+          podman --version
+
+      - name: Build image with Podman
+        run: podman build -t qod-podman:test .
+
+      - name: Run container with Podman
+        run: podman run -d --name web-podman -p 8081:80 qod-podman:test
+
+      - name: Verify container and webpage
+        run: |
+          sleep 3
+          podman ps
+          curl -f http://localhost:8081
+
+      - name: Stop and clean up Podman container
+        if: always()
+        run: |
+          podman stop web-podman || true
+          podman rm web-podman || true
