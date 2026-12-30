@@ -1,0 +1,32 @@
+name: Docker_Compose_CI
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  compose-test:
+    runs-on: [self-hosted, Linux, X64]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Docker & Docker Compose versions
+        run: |
+          docker --version
+          docker compose version
+
+      - name: Build and start services with Docker Compose
+        run: docker compose up -d --build
+
+      - name: Verify container and webpage
+        run: |
+          sleep 3
+          docker compose ps
+          curl -f http://localhost:8081
+
+      - name: Stop and clean up Docker Compose services
+        if: always()
+        run: docker compose down --rmi local --volumes
