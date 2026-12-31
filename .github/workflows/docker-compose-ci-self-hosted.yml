@@ -13,7 +13,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check Docker & Docker Compose versions
+      - name: Check Docker & Docker Compose versionss
         run: |
           docker --version
           docker compose version
