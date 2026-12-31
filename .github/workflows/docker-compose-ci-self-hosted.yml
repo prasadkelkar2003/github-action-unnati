@@ -27,6 +27,6 @@ jobs:
           docker compose ps
           curl -f http://localhost:8081
 
-      - name: Stop and clean up Docker Compose services
-        if: always()
-        run: docker compose down --rmi local --volumes
+      #- name: Stop and clean up Docker Compose services
+       # if: always()
+     #   run: docker compose down --rmi local --volumes
