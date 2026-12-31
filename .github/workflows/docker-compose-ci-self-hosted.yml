@@ -13,7 +13,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check Docker & Docker Compose versionss
+      - name: Check Docker & Docker Compose versions
         run: |
           docker --version
           docker compose version
@@ -27,6 +27,6 @@ jobs:
           docker compose ps
           curl -f http://localhost:8081
 
-      #- name: Stop and clean up Docker Compose services
-       # if: always()
-     #   run: docker compose down --rmi local --volumes
+      - name: Stop and clean up Docker Compose services
+        if: always()
+        run: docker compose down --rmi local --volumes
